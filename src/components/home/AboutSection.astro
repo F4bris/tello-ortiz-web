@@ -6,7 +6,6 @@ const values = [
   { title: 'Integridad', text: 'Ética en cada decisión.' },
   { title: 'Confidencialidad', text: 'Tu información, protegida.' },
   { title: 'Rigor jurídico', text: 'Análisis detallado del caso.' },
-  { title: 'Justicia', text: 'Trato justo ante la ley.' },
   { title: 'Vocación', text: 'Cercanía con cada cliente.' },
 ];
 ---
@@ -65,15 +64,13 @@ const values = [
   .about__content p { font-size: 17px; line-height: 1.75; color: #3a3a3a; }
   .about__link { align-self: flex-start; }
 
-  /* Valores: 5 columnas iguales a todo el ancho */
+
   .values {
     list-style: none;
     margin: 72px 0 0;
     padding: 0;
     display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 32px;
-    border-top: 1px solid var(--border);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 
   .values__item { display: flex; flex-direction: column; gap: 6px; padding-top: 24px; }
