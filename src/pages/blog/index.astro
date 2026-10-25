@@ -1,0 +1,45 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import { SITE } from '../../data/site';
+---
+
+<PageLayout
+  title="Blog"
+  description="Artículos sobre derecho penal, civil, laboral y registral, escritos por Tello Ortiz Estudio Jurídico."
+  eyebrow="Blog"
+  heroTitle="Orientación jurídica con lenguaje claro"
+  heroText="Artículos breves sobre situaciones legales frecuentes, explicados sin tecnicismos."
+>
+  <section class="section blog">
+    <div class="container blog__empty">
+      <p>Estamos preparando las primeras publicaciones.</p>
+      <p>
+        Mientras tanto, si tienes una consulta, escríbenos a
+        <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.
+      </p>
+    </div>
+  </section>
+</PageLayout>
+
+<style>
+  .blog__empty {
+    max-width: 640px;
+    padding-block: 40px;
+    border-top: 1px solid var(--border);
+  }
+
+  .blog__empty p {
+    font-size: 17px;
+    line-height: 1.7;
+    color: #3a3a3a;
+  }
+
+  .blog__empty p + p {
+    margin-top: 12px;
+  }
+
+  .blog__empty a {
+    color: var(--navy);
+    font-weight: 600;
+  }
+</style>

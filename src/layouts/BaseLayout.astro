@@ -23,7 +23,6 @@ const fullTitle = title ? `${title} | ${SITE.name}` : `${SITE.name} | Abogados e
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL(image, Astro.site);
 
-// Datos estructurados: ayudan a Google a entender que es un estudio jurídico
 const schema = {
   '@context': 'https://schema.org',
   '@type': 'LegalService',
@@ -75,7 +74,6 @@ const schema = {
     <script type="application/ld+json" set:html={JSON.stringify(schema)} />
   </head>
   <script>
-  // Al recargar, la página siempre empieza en el hero (no restaura el scroll anterior)
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 
   const goToTop = () => {

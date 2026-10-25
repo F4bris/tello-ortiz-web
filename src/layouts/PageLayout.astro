@@ -1,0 +1,22 @@
+---
+import type { ImageMetadata } from 'astro';
+import BaseLayout from './BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+
+interface Props {
+  title: string;
+  description?: string;
+  eyebrow: string;
+  heroTitle?: string;
+  heroText?: string;
+  heroImage?: ImageMetadata;
+  noindex?: boolean;
+}
+
+const { title, description, eyebrow, heroTitle, heroText, heroImage, noindex = false } = Astro.props;
+---
+
+<BaseLayout title={title} description={description} noindex={noindex}>
+  <PageHero eyebrow={eyebrow} title={heroTitle ?? title} text={heroText} image={heroImage} />
+  <slot />
+</BaseLayout>

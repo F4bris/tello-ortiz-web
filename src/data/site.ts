@@ -16,9 +16,9 @@ export const SITE = {
     { days: 'Domingo', time: '10:00 – 16:00', schema: 'Su 10:00-16:00' },
   ],
   social: {
-    tiktok: 'https://www.tiktok.com/@USUARIO',
-    facebook: 'https://www.facebook.com/USUARIO',
-    instagram: 'https://www.instagram.com/USUARIO',
+    tiktok: 'https://www.tiktok.com/@estudiojuridicotello',
+    facebook: 'https://www.facebook.com/share/1KNxwfTjXK/',
+    instagram: 'https://www.instagram.com/estudiojuridicotelloortiz/',
   },
 };
 

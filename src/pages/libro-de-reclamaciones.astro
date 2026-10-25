@@ -1,0 +1,40 @@
+---
+import LegalLayout from '../layouts/LegalLayout.astro';
+import { SITE } from '../data/site';
+---
+
+<LegalLayout
+  title="Libro de Reclamaciones"
+  description="Presenta tu reclamo o queja sobre los servicios de Tello Ortiz Estudio Jurídico."
+  updated="[mes] de 2026"
+>
+  <p>
+    Conforme al Código de Protección y Defensa del Consumidor (Ley N.° 29571), puedes presentar un reclamo o queja
+    sobre nuestros servicios a través del Libro de Reclamaciones virtual.
+  </p>
+
+  <h2>¿Cómo presentar un reclamo?</h2>
+  <p>Ingresa al Libro de Reclamaciones virtual y completa el formulario con tus datos:</p>
+  <ul>
+    <li>Identificación y datos de contacto.</li>
+    <li>Descripción del servicio contratado o consultado.</li>
+    <li>Detalle del reclamo o queja y, si lo deseas, tu pedido.</li>
+  </ul>
+  <p>
+    <a href="[enlace al Libro de Reclamaciones virtual de INDECOPI]" target="_blank" rel="noopener">
+      Presentar reclamo en el Libro de Reclamaciones virtual
+    </a>
+  </p>
+
+  <h2>Tu reclamo será atendido</h2>
+  <p>
+    Recibirás una copia de tu reclamo y nuestra respuesta dentro del plazo que establece la normativa vigente. Si no
+    quedas conforme, puedes acudir a INDECOPI.
+  </p>
+
+  <h2>Contacto directo</h2>
+  <p>
+    También puedes escribirnos a <a href={`mailto:${SITE.email}`}>{SITE.email}</a> o por WhatsApp. Sin embargo, el
+    reclamo formal se presenta por el Libro de Reclamaciones.
+  </p>
+</LegalLayout>

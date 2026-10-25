@@ -1,0 +1,74 @@
+---
+import LegalLayout from '../layouts/LegalLayout.astro';
+import { SITE } from '../data/site';
+---
+
+<LegalLayout
+  title="Términos y condiciones"
+  description="Condiciones de uso del sitio web de Tello Ortiz Estudio Jurídico."
+  updated="[mes] de 2026"
+>
+  <p>
+    Estos términos regulan el uso del sitio web de {SITE.name} (en adelante, "el estudio"). Al navegar por el sitio
+    o enviar nuestro formulario, aceptas estas condiciones.
+  </p>
+
+  <h2>1. Información referencial</h2>
+  <p>
+    El contenido del sitio tiene carácter informativo y no constituye asesoría legal. Cada caso depende de sus
+    circunstancias particulares, por lo que la orientación definitiva se brinda únicamente en una consulta.
+  </p>
+
+  <h2>2. Relación abogado-cliente</h2>
+  <p>
+    El envío de un mensaje, la solicitud de una cita o el uso del formulario no generan una relación abogado-cliente.
+    Dicha relación se inicia únicamente cuando el estudio acepta el encargo por escrito.
+  </p>
+
+  <h2>3. Información que compartes</h2>
+  <p>
+    Te pedimos que en el formulario incluyas solo los datos necesarios para coordinar la consulta. La
+    confidencialidad profesional se garantiza plenamente una vez iniciada la relación profesional. Para el manejo de
+    tus datos personales, revisa nuestra <a href="/politica-de-privacidad">Política de privacidad</a>.
+  </p>
+
+  <h2>4. Uso del sitio</h2>
+  <p>Te comprometes a usar el sitio de forma lícita y a no:</p>
+  <ul>
+    <li>Enviar información falsa o suplantar a otra persona.</li>
+    <li>Interferir con el funcionamiento técnico del sitio.</li>
+    <li>Copiar o reproducir el contenido con fines comerciales sin autorización.</li>
+  </ul>
+
+  <h2>5. Propiedad intelectual</h2>
+  <p>
+    Los textos, imágenes, logotipos y demás contenidos del sitio son propiedad del estudio o se usan con
+    autorización. Su reproducción total o parcial requiere autorización previa y por escrito.
+  </p>
+
+  <h2>6. Enlaces a terceros</h2>
+  <p>
+    El sitio puede enlazar a servicios de terceros, como WhatsApp o redes sociales. El estudio no controla esos sitios
+    ni responde por su contenido o sus políticas.
+  </p>
+
+  <h2>7. Limitación de responsabilidad</h2>
+  <p>
+    El estudio no responde por daños derivados del uso de la información del sitio sin una consulta profesional, ni
+    por interrupciones técnicas ajenas a su control.
+  </p>
+
+  <h2>8. Ley aplicable</h2>
+  <p>
+    Estos términos se rigen por las leyes de la República del Perú. Cualquier controversia se somete a los tribunales
+    de la ciudad de Lima.
+  </p>
+
+  <h2>9. Modificaciones</h2>
+  <p>
+    El estudio puede actualizar estos términos en cualquier momento. La versión vigente es la publicada en esta página.
+  </p>
+
+  <h2>10. Contacto</h2>
+  <p>Si tienes preguntas sobre estos términos, escríbenos a <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+</LegalLayout>

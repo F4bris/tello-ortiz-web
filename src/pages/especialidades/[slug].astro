@@ -1,0 +1,163 @@
+---
+import type { ImageMetadata } from 'astro';
+import PageLayout from '../../layouts/PageLayout.astro';
+import { SPECIALTIES, whatsappUrl } from '../../data/site';
+import { SPECIALTY_DETAILS } from '../../data/specialty-details';
+import derechoCivil from '../../assets/images/derecho_civil.jpg';
+
+// Foto de fondo del hero por especialidad. Las que no estén aquí usan fondo navy.
+const heroImages: Record<string, ImageMetadata> = {
+  'derecho-civil': derechoCivil,
+};
+
+export function getStaticPaths() {
+  return SPECIALTIES.map((s) => ({ params: { slug: s.slug }, props: { specialty: s } }));
+}
+
+const { specialty } = Astro.props;
+const details = SPECIALTY_DETAILS[specialty.slug];
+const others = SPECIALTIES.filter((s) => s.slug !== specialty.slug);
+const heroImage = heroImages[specialty.slug];
+---
+
+<PageLayout
+  title={`${specialty.title} en Lima`}
+  description={specialty.summary}
+  eyebrow="Especialidad"
+  heroTitle={specialty.title}
+  heroText={specialty.summary}
+  heroImage={heroImage}
+>
+  <section class="section detail">
+    <div class="container detail__grid">
+      <div>
+        <span class="eyebrow">Servicios</span>
+        <h2 class="section-title detail__title">Cómo te ayudamos</h2>
+        <ul class="detail__list">
+          {details.services.map((service) => <li>{service}</li>)}
+        </ul>
+      </div>
+
+      <aside class="detail__cta" aria-labelledby="cta-titulo">
+        <h2 id="cta-titulo" class="detail__cta-title">¿Tienes un caso de {specialty.title.toLowerCase()}?</h2>
+        <p>Cuéntanos tu situación. Analizamos tu caso con seriedad y te explicamos tus opciones.</p>
+        <a href="/contacto" class="btn btn--primary">Agenda tu consulta</a>
+        <a href={whatsappUrl()} class="detail__wa" target="_blank" rel="noopener">
+          Escríbenos por WhatsApp
+        </a>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section detail__others">
+    <div class="container">
+      <span class="eyebrow">Otras especialidades</span>
+      <ul class="detail__links">
+        {
+          others.map((s) => (
+            <li>
+              <a href={`/especialidades/${s.slug}`} class="link-underline">{s.title}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+</PageLayout>
+
+<style>
+  .detail__grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 64px;
+    align-items: flex-start;
+  }
+
+  .detail__grid > div {
+    flex: 1 1 420px;
+    min-width: 0;
+  }
+
+  .detail__title {
+    margin: 14px 0 28px;
+  }
+
+  .detail__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0;
+    border-top: 1px solid var(--border);
+  }
+
+  .detail__list li {
+    padding: 20px 0 20px 28px;
+    position: relative;
+    border-bottom: 1px solid var(--border);
+    font-size: 17px;
+    line-height: 1.6;
+    color: #3a3a3a;
+  }
+
+  .detail__list li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 30px;
+    width: 12px;
+    height: 1px;
+    background: var(--gold);
+  }
+
+  .detail__cta {
+    flex: 0 1 360px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 36px;
+    background: var(--navy);
+    color: var(--text-on-dark);
+  }
+
+  .detail__cta-title {
+    font-family: var(--font-serif);
+    font-size: 28px;
+    line-height: 1.2;
+  }
+
+  .detail__cta p {
+    color: var(--text-on-dark-muted);
+    line-height: 1.65;
+  }
+
+  .detail__cta .btn {
+    align-self: flex-start;
+  }
+
+  .detail__wa {
+    color: var(--gold-light);
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  .detail__others {
+    background: var(--gray-100);
+    padding-block: 48px;
+  }
+
+  .detail__links {
+    list-style: none;
+    margin: 16px 0 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 28px;
+  }
+
+  .detail__links a {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--navy);
+  }
+</style>
