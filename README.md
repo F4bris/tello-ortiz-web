@@ -94,4 +94,4 @@ Las URLs canónicas, las imágenes Open Graph y el sitemap se generan a partir d
 ## 👤 Autor
 
 **Fabrizio Tello Palacios** — Desarrollo y diseño
-[GitHub](https://github.com/F4bris) · [LinkedIn](https://linkedin.com/in/fabrizio-tellopalacios-478628384/)
+[GitHub](https://github.com/F4bris) · [LinkedIn]([https://linkedin.com/in/fabrizio-tellopalacios-478628384/](https://www.linkedin.com/in/fabrizio-tello-palacios-478628384/))
