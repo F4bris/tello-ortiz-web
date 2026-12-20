@@ -2,7 +2,7 @@ export const SITE = {
   name: 'Tello Ortiz Estudio Jurídico',
   shortName: 'Tello Ortiz',
   description:
-    'Estudio jurídico en todo el país especializado en derecho penal, civil, laboral y registral. Asesoría y defensa legal desde 2008.',
+    'Estudio jurídico en todo el Perú especializado en derecho penal, civil, laboral y registral. Asesoría y defensa legal desde 2008.',
   foundingYear: 2008,
   email: 'telloortiz@estudiojuridico.com',
   phone: '+51966299980',
