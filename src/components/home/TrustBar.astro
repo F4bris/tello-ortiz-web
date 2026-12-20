@@ -3,7 +3,6 @@ import { SITE } from '../../data/site';
 
 const items = [
   { value: String(SITE.foundingYear), label: 'Año de fundación' },
-  { value: 'CAL', label: 'Abogado colegiado y habilitado' },
   { value: '4', label: 'Áreas de práctica' },
   { value: 'Lun – Dom', label: 'Atención con cita previa' },
 ];
@@ -23,26 +22,51 @@ const items = [
 </section>
 
 <style>
-  .trust { background: var(--ivory); border-bottom: 1px solid #e6dfd2; }
+  .trust {
+    background: #fbfaf7;
+  }
 
   .trust__list {
     list-style: none;
     margin: 0 auto;
-    padding-block: 40px;
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 24px;
+    padding-block: 28px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px 36px;
   }
 
-  .trust__item { display: flex; flex-direction: column; gap: 4px; text-align: center; }
+  .trust__item {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+  }
+
+  /* Viñeta dorada entre datos */
+  .trust__item + .trust__item::before {
+    content: '';
+    align-self: center;
+    width: 5px;
+    height: 5px;
+    margin-right: 10px;
+    border-radius: 50%;
+    background: var(--gold);
+  }
 
   .trust__value {
     font-family: var(--font-serif);
-    font-size: 44px;
+    font-size: 20px;
     font-weight: 600;
-    line-height: 1.1;
     color: var(--navy);
   }
 
-  .trust__label { font-size: 14px; color: #5a5a5a; }
+  .trust__label {
+    font-size: 13px;
+    color: #5a5a5a;
+  }
+
+  @media (max-width: 560px) {
+    .trust__list { flex-direction: column; align-items: center; }
+    .trust__item + .trust__item::before { display: none; }
+  }
 </style>
