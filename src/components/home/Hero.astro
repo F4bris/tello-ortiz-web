@@ -1,68 +1,44 @@
 ---
-import photo from '../../assets/images/dr-tello-ortiz.jpg';
-import { SITE, whatsappUrl } from '../../data/site';
 import { Image } from 'astro:assets';
+import photo from '../../assets/images/dr-tello-ortiz.jpg';
+import { SITE } from '../../data/site';
 ---
 
 <section class="hero on-dark">
   <div class="container hero__inner">
     <div class="hero__content">
-      <span class="eyebrow hero__eyebrow">Estudio jurídico · Lima, desde {SITE.foundingYear}</span>
+      <span class="eyebrow">Estudio jurídico · Lima, desde {SITE.foundingYear}</span>
       <h1 class="hero__title">Defendemos tus derechos con rigor y experiencia.</h1>
       <p class="hero__text">
-        Asesoría y defensa legal en derecho penal, civil, laboral y registral. Analizamos tu caso con seriedad,
-        te explicamos tus opciones con claridad y te acompañamos en cada etapa del proceso.
+        Asesoría y defensa legal en derecho penal, civil, laboral y registral. Te explicamos tus opciones con claridad
+        en cada etapa del proceso.
       </p>
       <div class="hero__actions">
         <a href="/contacto" class="btn btn--primary">Agenda tu consulta</a>
-        <a href={whatsappUrl()} class="btn btn--outline" target="_blank" rel="noopener">
-          Escríbenos por WhatsApp
-        </a>
       </div>
     </div>
 
     <div class="hero__media">
-  <div class="hero__frame">
-    <Image
-      src={photo}
-      alt="Dr. Tello Ortiz, abogado del estudio Tello Ortiz"
-      widths={[380, 760]}
-      sizes="(max-width: 440px) 90vw, 380px"
-      class="hero__photo"
-      loading="eager"
-      fetchpriority="high"
-    />
+      <Image
+        src={photo}
+        alt="Dr. Tello Ortiz, abogado del estudio Tello Ortiz"
+        widths={[380, 760]}
+        sizes="(max-width: 440px) 90vw, 380px"
+        class="hero__photo"
+        loading="eager"
+        fetchpriority="high"
+      />
+    </div>
   </div>
-</div>
-  </div>
+
 </section>
 
 <style>
+  /* Sube bajo el header para no dejar franja blanca al ocultarlo */
   .hero {
-    position: relative;
-    isolation: isolate;
-    overflow: hidden;
-    margin-top: calc(var(--header-h) * -1); /* sube el hero hasta el borde superior */
+    margin-top: calc(var(--header-h) * -1);
+    background: var(--navy);
     color: var(--text-on-dark);
-    background:
-      radial-gradient(ellipse 55% 70% at 80% 35%, rgba(176, 141, 87, 0.2), transparent 65%),
-      radial-gradient(ellipse 60% 60% at 0% 100%, rgba(30, 55, 64, 0.95), transparent 70%),
-      var(--navy);
-  }
-
-  /* Cuadrícula fina que se desvanece hacia los bordes */
-  .hero::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-    background-image:
-      linear-gradient(rgba(243, 243, 243, 0.05) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(243, 243, 243, 0.05) 1px, transparent 1px);
-    background-size: 64px 64px;
-    -webkit-mask-image: radial-gradient(ellipse 70% 80% at 70% 40%, #000 15%, transparent 75%);
-    mask-image: radial-gradient(ellipse 70% 80% at 70% 40%, #000 15%, transparent 75%);
   }
 
   .hero__inner {
@@ -82,9 +58,6 @@ import { Image } from 'astro:assets';
     gap: 28px;
   }
 
-  .hero__eyebrow { display: flex; align-items: center; gap: 14px; }
-  .hero__eyebrow::before { content: ''; width: 40px; height: 1px; background: var(--gold); }
-
   .hero__title {
     font-size: clamp(40px, 6vw, 64px);
     line-height: 1.05;
@@ -98,26 +71,22 @@ import { Image } from 'astro:assets';
     color: var(--text-on-dark-muted);
   }
 
-  .hero__actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 8px; }
+  .hero__actions {
+    margin-top: 8px;
+  }
 
-  .hero__media { flex: 1 1 300px; display: flex; justify-content: center; }
-
-  /* Marco de cristal */
-  .hero__frame {
-    width: 100%;
-    max-width: 380px;
-    padding: 14px;
-    background: rgba(255, 255, 255, 0.05);
-    -webkit-backdrop-filter: blur(14px);
-    backdrop-filter: blur(14px);
-    border: 1px solid rgba(201, 169, 116, 0.4);
-    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3);
+  .hero__media {
+    flex: 1 1 300px;
+    display: flex;
+    justify-content: center;
   }
 
   .hero__photo {
     width: 100%;
+    max-width: 380px;
     aspect-ratio: 4 / 5;
     object-fit: cover;
     object-position: center 15%;
+    border-bottom: 4px solid var(--gold);
   }
 </style>
