@@ -3,11 +3,18 @@ import type { ImageMetadata } from 'astro';
 import PageLayout from '../../layouts/PageLayout.astro';
 import { SPECIALTIES, whatsappUrl } from '../../data/site';
 import { SPECIALTY_DETAILS } from '../../data/specialty-details';
+import { GLOSSARY, type GlossaryItem } from '../../data/specialty-glossary';
 import derechoCivil from '../../assets/images/derecho_civil.jpg';
+import derechoPenal from '../../assets/images/derecho-procesal-penal.png';
+import derechoLaboral from '../../assets/images/derechoLaboral.png';
+import derechoRegistral from '../../assets/images/derechoRegistral.png';
 
 // Foto de fondo del hero por especialidad. Las que no estén aquí usan fondo navy.
 const heroImages: Record<string, ImageMetadata> = {
+  'derecho-penal': derechoPenal,
   'derecho-civil': derechoCivil,
+  'derecho-laboral': derechoLaboral,
+  'derecho-registral': derechoRegistral,
 };
 
 export function getStaticPaths() {
@@ -18,16 +25,62 @@ const { specialty } = Astro.props;
 const details = SPECIALTY_DETAILS[specialty.slug];
 const others = SPECIALTIES.filter((s) => s.slug !== specialty.slug);
 const heroImage = heroImages[specialty.slug];
+const glossary = GLOSSARY[specialty.slug] ?? [];
+
+// Escapa el texto y envuelve los conceptos clave en negrita con enlace a su fuente oficial.
+const escapeHtml = (t: string) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const linkify = (text: string, items: GlossaryItem[]) => {
+  if (!items.length) return escapeHtml(text);
+  const map = new Map(items.map((i) => [i.term.toLowerCase(), i.url]));
+  const pattern = [...items]
+    .sort((a, b) => b.term.length - a.term.length)
+    .map((i) => i.term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))
+    .join('|');
+  return escapeHtml(text).replace(new RegExp(pattern, 'gi'), (m) => {
+    const url = map.get(m.toLowerCase());
+    return `<a href="${url}" target="_blank" rel="noopener" class="term"><strong>${m}</strong></a>`;
+  });
+};
 ---
 
 <PageLayout
-  title={`${specialty.title} en Lima`}
+  title={specialty.title}
   description={specialty.summary}
   eyebrow="Especialidad"
   heroTitle={specialty.title}
   heroText={specialty.summary}
   heroImage={heroImage}
 >
+  <section class="section explain">
+    <div class="container explain__inner">
+      <span class="eyebrow">Sobre el área</span>
+      <div class="explain__text">
+        {details.intro.map((p) => <p set:html={linkify(p, glossary)} />)}
+      </div>
+
+      <div class="explain__grid">
+        <div class="explain__card explain__card--light">
+          <h3 class="explain__subtitle">Cuándo conviene consultar</h3>
+          <ul class="explain__list">
+            {details.when.map((w) => <li set:html={linkify(w, glossary)} />)}
+          </ul>
+        </div>
+
+        <div class="explain__card explain__card--navy">
+          <h3 class="explain__subtitle">Cómo trabajamos tu caso</h3>
+          <ol class="explain__steps">
+            {details.steps.map((s, i) => (
+              <li>
+                <span class="explain__step-num">{String(i + 1).padStart(2, '0')}</span>
+                <span set:html={linkify(s, glossary)} />
+              </li>
+            ))}
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="section detail">
     <div class="container detail__grid">
       <div>
@@ -41,9 +94,8 @@ const heroImage = heroImages[specialty.slug];
       <aside class="detail__cta" aria-labelledby="cta-titulo">
         <h2 id="cta-titulo" class="detail__cta-title">¿Tienes un caso de {specialty.title.toLowerCase()}?</h2>
         <p>Cuéntanos tu situación. Analizamos tu caso con seriedad y te explicamos tus opciones.</p>
-        <a href="/contacto" class="btn btn--primary">Agenda tu consulta</a>
-        <a href={whatsappUrl()} class="detail__wa" target="_blank" rel="noopener">
-          Escríbenos por WhatsApp
+        <a href={whatsappUrl()} class="btn btn--primary" target="_blank" rel="noopener">
+          Agenda tu consulta
         </a>
       </aside>
     </div>
@@ -52,11 +104,14 @@ const heroImage = heroImages[specialty.slug];
   <section class="section detail__others">
     <div class="container">
       <span class="eyebrow">Otras especialidades</span>
-      <ul class="detail__links">
+      <ul class="others">
         {
           others.map((s) => (
             <li>
-              <a href={`/especialidades/${s.slug}`} class="link-underline">{s.title}</a>
+              <a href={`/especialidades/${s.slug}`} class="others__item">
+                <span class="others__title">{s.title}</span>
+                <span class="others__arrow" aria-hidden="true">→</span>
+              </a>
             </li>
           ))
         }
@@ -66,6 +121,118 @@ const heroImage = heroImages[specialty.slug];
 </PageLayout>
 
 <style>
+  .explain { background: #fff; }
+
+  .explain__text {
+    margin-top: 20px;
+    max-width: none;
+    display: grid;
+    gap: 18px;
+  }
+
+  .explain__text p {
+    font-size: 18px;
+    line-height: 1.75;
+    color: #3a3a3a;
+  }
+
+  .explain__grid {
+    margin-top: 56px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px;
+    align-items: stretch;
+  }
+
+  .explain__card {
+    padding: 40px 36px;
+    border-top: 3px solid var(--gold);
+  }
+
+  .explain__card--light {
+    background: var(--gray-100);
+  }
+
+  .explain__card--navy {
+    background: var(--navy);
+    border-top-color: var(--gold-light);
+    color: var(--text-on-dark);
+  }
+
+  .explain__subtitle {
+    font-family: var(--font-serif);
+    font-size: 30px;
+    line-height: 1.2;
+    color: var(--navy);
+  }
+
+  .explain__card--navy .explain__subtitle {
+    color: #fff;
+  }
+
+  .explain__list,
+  .explain__steps {
+    list-style: none;
+    margin: 24px 0 0;
+    padding: 0;
+    display: grid;
+    gap: 14px;
+  }
+
+  .explain__list li {
+    position: relative;
+    padding-left: 26px;
+    font-size: 16px;
+    line-height: 1.6;
+    color: #2e2e2e;
+  }
+
+  .explain__list li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.6em;
+    width: 9px;
+    height: 9px;
+    background: var(--gold);
+  }
+
+  .explain__steps li {
+    display: grid;
+    grid-template-columns: 48px 1fr;
+    align-items: baseline;
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--text-on-dark-muted);
+  }
+
+  .explain__step-num {
+    font-family: var(--font-serif);
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--gold-light);
+  }
+
+  .term {
+    color: var(--navy);
+    text-decoration: underline;
+    text-decoration-color: var(--gold);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+
+  .term:hover,
+  .term:focus-visible { color: var(--gold-dark); }
+
+  .explain__card--navy .term { color: #fff; }
+  .explain__card--navy .term:hover,
+  .explain__card--navy .term:focus-visible { color: var(--gold-light); }
+
+  @media (max-width: 860px) {
+    .explain__grid { grid-template-columns: 1fr; }
+  }
+
   .detail__grid {
     display: flex;
     flex-wrap: wrap;
@@ -78,16 +245,12 @@ const heroImage = heroImages[specialty.slug];
     min-width: 0;
   }
 
-  .detail__title {
-    margin: 14px 0 28px;
-  }
+  .detail__title { margin: 14px 0 28px; }
 
   .detail__list {
     list-style: none;
     margin: 0;
     padding: 0;
-    display: grid;
-    gap: 0;
     border-top: 1px solid var(--border);
   }
 
@@ -135,29 +298,60 @@ const heroImage = heroImages[specialty.slug];
     align-self: flex-start;
   }
 
-  .detail__wa {
-    color: var(--gold-light);
-    font-size: 15px;
-    font-weight: 600;
-  }
-
   .detail__others {
     background: var(--gray-100);
-    padding-block: 48px;
+    padding-block: 64px;
   }
 
-  .detail__links {
+  .others {
     list-style: none;
-    margin: 16px 0 0;
+    margin: 24px 0 0;
     padding: 0;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 28px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
   }
 
-  .detail__links a {
-    font-size: 16px;
-    font-weight: 600;
+  .others__item {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 16px;
+    height: 100%;
+    padding: 28px 24px;
+    background: #fff;
+    border: 1px solid var(--border);
     color: var(--navy);
+    text-decoration: none;
+    transition: border-color 0.2s, color 0.2s;
+  }
+
+  .others__item:hover,
+  .others__item:focus-visible {
+    border-color: var(--gold);
+    color: var(--gold-dark);
+  }
+
+  .others__title {
+    font-family: var(--font-serif);
+    font-size: 24px;
+    line-height: 1.2;
+  }
+
+  .others__arrow {
+    font-size: 20px;
+    transition: transform 0.2s;
+  }
+
+  .others__item:hover .others__arrow { transform: translateX(4px); }
+
+  @media (max-width: 860px) {
+    .others { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 560px) {
+    .explain__text p { font-size: 16px; }
+    .explain__card { padding: 32px 24px; }
+    .explain__steps li { grid-template-columns: 40px 1fr; }
   }
 </style>

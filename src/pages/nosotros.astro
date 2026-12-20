@@ -1,16 +1,296 @@
 ---
 import PageLayout from '../layouts/PageLayout.astro';
-import AboutSection from '../components/home/AboutSection.astro';
-import ProcessSection from '../components/home/ProcessSection.astro';
+import PhotoPlaceholder from '../components/PhotoPlaceholder.astro';
+import { SITE, whatsappUrl } from '../data/site';
+
+const commitments = [
+  {
+    title: "Información clara",
+    text: "Te explicamos tu situación, tus opciones, sus riesgos y los plazos antes de que tomes una decisión, sin tecnicismos innecesarios.",
+  },
+  {
+    title: "Confidencialidad",
+    text: "Tus documentos y tu información se tratan con reserva y se usan solo para tu caso.",
+  },
+  {
+    title: "Seguimiento",
+    text: "Te informamos de cada avance, audiencia y plazo, para que siempre sepas en qué etapa está tu caso.",
+  },
+  {
+    title: "Honestidad",
+    text: "No prometemos resultados que no podemos garantizar. Te decimos lo que creemos que puede pasar, incluso cuando no es lo que quieres escuchar.",
+  },
+];
+
+const audiences = [
+  "Personas investigadas o procesadas, y sus familias",
+  "Propietarios y compradores de inmuebles",
+  "Trabajadores y empleadores",
+  "Personas y empresas con contratos o deudas en conflicto",
+];
 ---
 
 <PageLayout
   title="Nosotros"
-  description="Conoce al Dr. Tello Ortiz y al estudio. Litigio estratégico con trato directo en Lima."
+  description="Conoce al abogado Eric Tello Ortiz, a su equipo y al estudio: misión, visión y compromiso con cada cliente en Lima."
   eyebrow="Nosotros"
   heroTitle="Un estudio con trayectoria y trato directo"
   heroText="Cada caso lo atendemos con la misma seriedad desde la primera consulta hasta el cierre."
 >
-  <AboutSection />
-  <ProcessSection />
+  <!-- 1. Sobre el estudio -->
+  <section class="section story">
+    <div class="container story__inner">
+      <div class="story__media">
+        <PhotoPlaceholder label="Foto Eric Tello Ortiz (referencia)" />
+      </div>
+      <div class="story__content">
+        <span class="eyebrow">Sobre el estudio</span>
+        <h2 class="section-title">Dirección profesional y trabajo en equipo</h2>
+        <p>
+          {SITE.name} es dirigido por el abogado Eric Tello Ortiz. Desde {SITE.foundingYear} acompañamos a personas,
+          familias y empresas en la defensa penal y procesal penal, y en asuntos civiles, registrales e inmobiliarios,
+          laborales y constitucionales.
+        </p>
+        <p>
+          Detrás del estudio trabaja un equipo de profesionales que apoya la preparación y el seguimiento de cada caso,
+          siempre bajo la dirección del abogado Eric Tello Ortiz. Así, cada cliente recibe la experiencia de la dirección
+          profesional y la atención constante de un equipo que conoce su expediente.
+        </p>
+        <p>
+          Nuestro trabajo sigue un orden claro: revisamos la documentación, identificamos plazos y riesgos, y definimos
+          juntos la ruta a seguir. Así, cada decisión se toma con la información necesaria y con tiempo para
+          considerarla.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Misión y visión -->
+  <section class="section mv">
+    <div class="container mv__grid">
+      <article class="mv__card">
+        <span class="mv__label">Misión</span>
+        <p class="mv__text">
+          Brindar asesoría y defensa jurídica técnica, clara y oportuna a personas y familias, con respeto a sus derechos
+          y con información transparente en cada etapa de su caso.
+        </p>
+      </article>
+      <article class="mv__card">
+        <span class="mv__label">Visión</span>
+        <p class="mv__text">
+          Ser un estudio de referencia por su seriedad, su especialización y su trato cercano, construyendo relaciones de
+          confianza que duren más allá de cada proceso.
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <!-- 3. Compromiso -->
+  <section class="section commit">
+    <div class="container">
+      <span class="eyebrow">Nuestro compromiso</span>
+      <h2 class="section-title commit__title">Cuatro principios que guían cada caso</h2>
+      <div class="commit__grid">
+        {
+          commitments.map((c, i) => (
+            <div class="commit__item">
+              <span class="commit__num">{String(i + 1).padStart(2, '0')}</span>
+              <h3 class="commit__name">{c.title}</h3>
+              <p class="commit__text">{c.text}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Para quién trabajamos + cierre -->
+  <section class="section audience">
+    <div class="container audience__inner">
+      <div class="audience__head">
+        <span class="eyebrow">Para quién trabajamos</span>
+        <h2 class="section-title">Atendemos a quienes necesitan una defensa clara</h2>
+      </div>
+      <div class="audience__grid">
+        {audiences.map((a) => <p class="audience__item">{a}</p>)}
+      </div>
+      <div class="audience__cta">
+        <a href={whatsappUrl()} class="btn btn--primary" target="_blank" rel="noopener">Agenda tu consulta</a>
+      </div>
+    </div>
+  </section>
 </PageLayout>
+
+<style>
+  /* 1. Sobre el estudio */
+  .story__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 72px;
+  }
+
+  .story__media {
+    flex: 1 1 320px;
+    min-width: 0;
+    border-bottom: 4px solid var(--gold);
+  }
+
+  .story__content {
+    flex: 999 1 520px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+  }
+
+  .story__content p {
+    font-size: 17px;
+    line-height: 1.75;
+    color: #3a3a3a;
+  }
+
+  /* 2. Misión y visión */
+  .mv {
+    background: var(--navy);
+    color: var(--text-on-dark);
+  }
+
+  .mv__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px;
+  }
+
+  .mv__card {
+    position: relative;
+    overflow: hidden;
+    padding: 44px 40px 48px;
+    background: rgba(255, 255, 255, 0.035);
+    border: 1px solid rgba(201, 169, 116, 0.28);
+    border-top: 3px solid var(--gold);
+  }
+
+  /* Comilla decorativa de fondo */
+  .mv__card::before {
+    content: '\201C';
+    position: absolute;
+    top: -18px;
+    right: 22px;
+    font-family: var(--font-serif);
+    font-size: 180px;
+    line-height: 1;
+    color: rgba(201, 169, 116, 0.14);
+    pointer-events: none;
+  }
+
+  .mv__label {
+    display: inline-block;
+    padding: 6px 14px;
+    border: 1px solid var(--gold);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+  }
+
+  .mv__text {
+    position: relative;
+    margin-top: 24px;
+    font-family: var(--font-serif);
+    font-size: 23px;
+    line-height: 1.5;
+    color: #fff;
+  }
+
+  /* 3. Compromiso */
+  .commit { background: #fff; }
+
+  .commit__title { margin: 14px 0 56px; max-width: 640px; }
+
+  .commit__grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 40px;
+  }
+
+  .commit__item {
+    min-width: 0;
+    padding-top: 28px;
+    border-top: 1px solid var(--gold);
+  }
+
+  .commit__num {
+    display: block;
+    font-family: var(--font-serif);
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--gold-dark);
+  }
+
+  .commit__name {
+    margin: 14px 0 12px;
+    font-family: var(--font-serif);
+    font-size: 26px;
+    line-height: 1.2;
+    color: var(--navy);
+  }
+
+  .commit__text {
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--text-muted);
+  }
+
+  /* 4. Para quién */
+  .audience { background: var(--gray-100); }
+
+  .audience__inner {
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+  }
+
+  .audience__head { display: flex; flex-direction: column; gap: 14px; }
+
+  .audience__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .audience__item {
+    margin: 0;
+    padding: 28px 28px;
+    background: #fff;
+    border-left: 3px solid var(--navy);
+    font-family: var(--font-serif);
+    font-size: 22px;
+    line-height: 1.35;
+    color: var(--navy);
+  }
+
+  /* CTA único */
+  .audience__cta {
+    display: flex;
+    justify-content: center;
+    padding-top: 8px;
+  }
+
+  @media (max-width: 960px) {
+    .commit__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
+  @media (max-width: 860px) {
+    .mv__grid,
+    .audience__grid { grid-template-columns: 1fr; }
+    .mv__text { font-size: 21px; }
+  }
+
+  @media (max-width: 560px) {
+    .commit__grid { grid-template-columns: 1fr; gap: 32px; }
+    .mv__text { font-size: 19px; }
+    .audience__item { font-size: 19px; }
+  }
+</style>

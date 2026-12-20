@@ -1,14 +1,116 @@
 ---
 import PageLayout from '../../layouts/PageLayout.astro';
-import SpecialtiesSection from '../../components/home/SpecialitiesSection.astro';
+import { SPECIALTIES } from '../../data/site';
+import { SPECIALTY_DETAILS } from '../../data/specialty-details';
 ---
 
 <PageLayout
   title="Especialidades"
   description="Derecho penal, civil, laboral y registral en Lima. Conoce las áreas en las que atendemos tu caso."
   eyebrow="Especialidades"
-  heroTitle="Derecho penal, civil, laboral y registral"
-  heroText="Cada área tiene su propia página con lo que analizamos y los servicios que ofrecemos."
+  heroTitle="Servicios jurídicos"
+  heroText="Brindamos asesoría y defensa legal en todo el país, con un análisis claro de cada caso y una estrategia adaptada a tu situación."
 >
-  <SpecialtiesSection />
+  <section class="section areas-page">
+    <div class="container areas">
+      {
+        SPECIALTIES.map((s) => (
+          <article class="area">
+            <div class="area__side">
+              <span class="area__label">Área</span>
+              <h2 class="area__title">{s.title}</h2>
+            </div>
+            <div class="area__main">
+              <p class="area__summary">{s.summary}</p>
+              <p class="area__text">{SPECIALTY_DETAILS[s.slug].intro[0]}</p>
+              <a href={`/especialidades/${s.slug}`} class="area__link">
+                Ver más <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </section>
 </PageLayout>
+
+<style>
+  .areas-page { background: #fff; }
+
+  .areas {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .area {
+    display: grid;
+    grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
+    gap: 48px;
+    padding-block: 44px;
+    border-top: 1px solid var(--border);
+  }
+
+  .area:first-child { border-top: none; padding-top: 0; }
+  .area:last-child { padding-bottom: 0; }
+
+  .area__side {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .area__label {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold-dark);
+  }
+
+  .area__title {
+    font-family: var(--font-serif);
+    font-size: 34px;
+    line-height: 1.1;
+    color: var(--navy);
+  }
+
+  .area__main {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding-top: 30px;
+  }
+
+  .area__summary {
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.6;
+    color: var(--navy);
+  }
+
+  .area__text {
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--text-muted);
+  }
+
+  .area__link {
+    align-self: flex-start;
+    margin-top: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--navy);
+    text-decoration: none;
+    border-bottom: 1px solid var(--gold);
+    padding-bottom: 2px;
+    transition: color 0.2s;
+  }
+
+  .area__link:hover,
+  .area__link:focus-visible { color: var(--gold-dark); }
+
+  @media (max-width: 860px) {
+    .area { grid-template-columns: 1fr; gap: 16px; padding-block: 36px; }
+    .area__main { padding-top: 0; }
+  }
+</style>
