@@ -19,7 +19,7 @@ const {
   noindex = false,
 } = Astro.props;
 
-const fullTitle = title ? `${title} | ${SITE.name}` : `${SITE.name} | Abogados en Lima`;
+const fullTitle = title ? `${title} | ${SITE.name}` : `${SITE.name} | Asesoría y defensa legal en todo el Perú`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL(image, Astro.site);
 
@@ -61,7 +61,8 @@ const schema = {
     <meta property="og:image" content={ogImage} />
     <meta name="twitter:card" content="summary_large_image" />
 
-    <link rel="icon" href="/favicon.png" type="image/png" />
+    <link rel="icon" href="/logo2.ico" sizes="any" />
+    <link rel="apple-touch-icon" href="/logo2.ico" />
     <meta name="theme-color" content="#14272E" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
